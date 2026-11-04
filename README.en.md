@@ -33,6 +33,7 @@ That's it. It is a single file with no installation, and it works offline.
 - **Question types:** on the home page you can turn multiple choice, true/false, written and drawing questions on or off.
 - **Keyboard:** `←` `→` move, `1`–`4` or `A`–`D` pick an option, `T` / `F` for true/false, `Enter` shows the solution.
 - **Theme:** the button at the top right switches between system, light and dark.
+- **Print a chapter:** the **Print** button on each chapter card prints that chapter as a paper exam (A4, black and white). It has a header with Name / Student ID / Date fields, numbered questions with circles to fill in, answer boxes for written questions, and the answer key on its own page at the end. Printing follows the question-type filters, so you can print just the multiple-choice questions, for example. Choose **Save as PDF** in the print dialog to keep a copy.
 
 Your progress is saved in the browser on your device. It won't carry over to another browser or device. **Reset my answers** on the home page clears it.
 

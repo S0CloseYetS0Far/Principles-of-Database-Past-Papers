@@ -284,6 +284,87 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; letter-spacing: 
   .opts.tf { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- print a chapter as a paper exam ---------- */
+.chcell { position: relative; display: grid; min-width: 0; }
+.chcell .ch { padding-right: 4.9rem; }
+.chprint {
+  position: absolute; top: .7rem; right: .7rem;
+  border: 1px solid var(--rule); background: var(--sheet); border-radius: 8px;
+  padding: .3rem .6rem; font: 500 .75rem/1.2 var(--f-mono); color: var(--muted);
+}
+.chprint:hover { border-color: var(--accent); color: var(--ink); }
+#printSheet { display: none; }
+
+@media print {
+  html.print-exam, html.print-exam body { background: #fff !important; color: #000 !important; }
+  html.print-exam body { padding: 0 !important; margin: 0 !important; }
+  html.print-exam body > :not(#printSheet) { display: none !important; }
+  html.print-exam #printSheet { display: block; }
+}
+#printSheet { font: 11pt/1.4 "Times New Roman", Times, serif; color: #000; background: #fff; text-align: left; }
+#printSheet * { color: #000; background: transparent; box-shadow: none; text-align: left; }
+#printSheet h1, #printSheet h2, #printSheet h3 { font-family: inherit; letter-spacing: 0; text-wrap: wrap; }
+#printSheet pre, #printSheet code { font: 9pt/1.35 Consolas, "Courier New", monospace; }
+#printSheet pre { border: 1px solid #000; padding: 1.5mm 2.5mm; margin: 1.5mm 0; white-space: pre-wrap; font-weight: 400; }
+#printSheet ul, #printSheet ol { margin: 1mm 0; padding-left: 6mm; }
+.px-head { border-bottom: 2px solid #000; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+.px-course { font-size: 9.5pt; letter-spacing: .06em; text-transform: uppercase; }
+.px-title { font-size: 17pt; font-weight: 700; margin: 1mm 0 .5mm; line-height: 1.2; }
+.px-sub { margin: 0; font-size: 11pt; font-style: italic; }
+.px-info { border-collapse: collapse; margin: 0 0 3mm; font-size: 10.5pt; }
+.px-info th { font-weight: 700; padding: .3mm 5mm .3mm 0; white-space: nowrap; vertical-align: top; }
+.px-info td { padding: .3mm 0; }
+.px-student, .px-use { border-collapse: collapse; margin: 0 0 3mm; font-size: 10.5pt; }
+.px-student { width: 100%; }
+.px-student th, .px-student td, .px-use th, .px-use td { border: 1px solid #000; padding: 2mm 3mm; vertical-align: top; }
+.px-student th { width: 58mm; font-weight: 700; white-space: nowrap; }
+.px-use th { font-weight: 700; }
+.px-use td { min-width: 24mm; }
+.px-use caption { font-weight: 700; padding-bottom: 1mm; caption-side: top; text-align: left; }
+.px-instr { border: 1px solid #000; padding: 2mm 4mm 2.5mm; margin: 0 0 3mm; font-size: 10pt; }
+.px-instr b { display: block; }
+.px-part {
+  display: flex; flex-wrap: wrap; gap: 2mm 10mm; align-items: baseline;
+  border-top: 1.5px solid #000; border-bottom: 1px solid #000; padding: 1.4mm 0; margin: 5mm 0 1.5mm; font-weight: 700;
+}
+.px-marks { font-weight: 400; font-size: 10pt; white-space: pre; }
+.px-dir { margin: 0 0 3mm; font-weight: 700; font-style: italic; }
+.px-keep, .px-q { break-inside: avoid; page-break-inside: avoid; }
+.px-q { display: grid; grid-template-columns: 8mm minmax(0, 1fr); margin: 0 0 4.5mm; }
+.px-n { font-weight: 700; }
+.px-body { min-width: 0; display: grid; gap: 1.5mm; }
+.px-stem { font-weight: 700; overflow-wrap: anywhere; }
+.px-stem ul, .px-stem pre, .px-stem code { font-weight: 400; }
+.px-stim { margin: 0 0 3mm; display: grid; gap: 2mm; }
+.px-stimnote { margin: 0; font-weight: 700; font-style: italic; }
+.px-ctx .tables { display: flex; flex-wrap: wrap; gap: 3mm 5mm; align-items: flex-start; }
+.px-ctx table { border-collapse: collapse; font-size: 9pt; }
+.px-ctx caption { caption-side: top; text-align: left; font-weight: 700; padding-bottom: .6mm; }
+.px-ctx th, .px-ctx td { border: 1px solid #000; padding: .5mm 1.8mm; white-space: nowrap; }
+.px-ctx th { font-weight: 700; }
+.px-ctx .note { margin: 0; flex-basis: 100%; font-size: 9pt; font-style: italic; }
+.px-fig { margin: 0; }
+.px-fig img { display: block; max-width: 100%; max-height: 92mm; width: auto; height: auto; border: 1px solid #000; }
+.px-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .8mm 6mm; }
+.px-opts.one { grid-template-columns: 1fr; }
+.px-opts.tf { display: flex; gap: 12mm; }
+.px-opt { display: flex; gap: 2.2mm; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.px-c { width: 3.4mm; height: 3.4mm; border: 1px solid #000; border-radius: 50%; flex: none; position: relative; top: .5mm; }
+.px-box { border: 1px solid #000; position: relative; }
+.px-box span { position: absolute; top: 1mm; left: 2mm; font-size: 8pt; font-style: italic; }
+.px-key { break-before: page; page-break-before: always; page: key; }
+.px-key .px-head { margin-bottom: 4mm; }
+.px-key h3 { font-size: 11.5pt; margin: 4mm 0 2mm; }
+.px-kgrid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border-top: 1px solid #000; border-left: 1px solid #000; }
+.px-kgrid div { border-right: 1px solid #000; border-bottom: 1px solid #000; padding: .9mm 1.8mm; display: flex; gap: 2.5mm; font-size: 10pt; break-inside: avoid; }
+.px-kgrid span { min-width: 5mm; }
+.px-kw { display: grid; grid-template-columns: 8mm minmax(0, 1fr); margin: 0 0 3mm; font-size: 10pt; break-inside: avoid; page-break-inside: avoid; }
+.px-kw > div:last-child { overflow-wrap: anywhere; }
+.px-kw table { border-collapse: collapse; font-size: 9pt; margin: 1mm 0; }
+.px-kw th, .px-kw td { border: 1px solid #000; padding: .4mm 1.5mm; }
+.px-src { display: block; font-size: 8.5pt; font-style: italic; margin-top: .5mm; }
+.px-end { margin-top: 5mm; font-size: 9pt; font-style: italic; }
 </style>
 
 <header class="top">
@@ -295,6 +376,7 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; letter-spacing: 
 </header>
 
 <main class="wrap" id="app"></main>
+<div id="printSheet" aria-hidden="true"></div>
 
 <nav class="navbar" id="navbar" hidden>
   <div class="wrap">
@@ -442,6 +524,9 @@ window.QDATA = {"questions": [{"id": "de2b589572", "ch": 1, "q": "List four adva
         var v = b.getAttribute("data-ch"); start(v === "all" ? "all" : +v);
       });
     });
+    app.querySelectorAll("[data-print]").forEach(function (b) {
+      b.addEventListener("click", function () { printChapter(+b.getAttribute("data-print")); });
+    });
   }
   function chapterCard(n) {
     var list = poolFor(n);
@@ -455,11 +540,142 @@ window.QDATA = {"questions": [{"id": "de2b589572", "ch": 1, "q": "List four adva
       num = n; title = c.title;
       meta = list.length + " question" + (list.length === 1 ? "" : "s") + " · " + c.slides + " slides";
     }
-    return '<button type="button" class="ch' + (n === "all" ? " all" : "") + '" data-ch="' + n + '"' + (list.length ? "" : " disabled") + '>' +
+    var card = '<button type="button" class="ch' + (n === "all" ? " all" : "") + '" data-ch="' + n + '"' + (list.length ? "" : " disabled") + '>' +
       '<span class="num">' + num + '</span><span class="t">' + esc(title) + '</span>' +
       '<span class="meta">' + esc(meta) + (st.done ? " · " + st.done + " done" : "") + '</span>' +
       '<span class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></button>';
+    if (n === "all") return card;
+    return '<div class="chcell">' + card + (list.length ? '<button type="button" class="chprint" data-print="' + n + '" aria-label="Print chapter ' + n + ' as a paper exam">Print</button>' : '') + '</div>';
   }
+
+  // ---------- print a chapter as a paper exam ----------
+  var PART = {
+    mcq: ["Multiple choice", "Choose the one correct answer and fill in its circle."],
+    tf: ["True or false", "Fill in the circle for True or False."],
+    short: ["Written questions", "Write your answer in the box under each question."],
+    draw: ["Drawing questions", "Draw the diagram in the box under each question."]
+  };
+  var BLANK = "[            ]";
+  function slideTxt(q) { var d = D.decks[q.sl[0]]; return "Chapter " + d + " slides, slide " + q.sl[2]; }
+  function boxH(q) {
+    if (q.t === "draw") return 120;
+    var lines = 0;
+    var rest = String(q.a).replace(/<pre[^>]*>([\s\S]*?)<\/pre>/g, function (_, p) { lines += p.split("\n").length; return "<br>"; });
+    rest.split(/<br\s*\/?>|<\/p>|<\/li>|<\/tr>|<\/div>/).forEach(function (seg) { var t = plain(seg); if (t) lines += Math.ceil(t.length / 85); });
+    return Math.max(28, Math.min(140, Math.round(12 + lines * 7.5)));
+  }
+  function pxFig(k) { return '<figure class="px-fig"><img src="' + D.img[k] + '" alt="Figure from the original exam paper"></figure>'; }
+  function pxQuestion(q, n, shared) {
+    var h = '<div class="px-q"><div class="px-n">' + n + '.</div><div class="px-body">';
+    if (!shared && q.ctx) h += '<div class="px-ctx">' + q.ctx + '</div>';
+    h += '<div class="px-stem">' + q.q + '</div>';
+    if (!shared && q.img) h += pxFig(q.img);
+    if (q.t === "mcq") {
+      var one = q.o.some(function (o) { return o.length > 38; });
+      h += '<div class="px-opts' + (one ? " one" : "") + '">' + q.o.map(function (o, i) {
+        return '<div class="px-opt"><span class="px-c"></span><span>' + String.fromCharCode(65 + i) + ') ' + esc(o) + '</span></div>';
+      }).join("") + '</div>';
+    } else if (q.t === "tf") {
+      h += '<div class="px-opts tf"><div class="px-opt"><span class="px-c"></span><span>True</span></div><div class="px-opt"><span class="px-c"></span><span>False</span></div></div>';
+    } else {
+      h += '<div class="px-box" style="height:' + boxH(q) + 'mm"><span>' + (q.t === "draw" ? "Drawing" : "Answer") + '</span></div>';
+    }
+    return h + '</div></div>';
+  }
+  function examHTML(n) {
+    var list = poolFor(n), c = D.chapters[n], num = 0, key = [], parts = [];
+    ["mcq", "tf", "short", "draw"].forEach(function (t) {
+      var qs = list.filter(function (q) { return q.t === t; });
+      if (!qs.length) return;
+      // questions that share the same tables or figure are printed together under one copy of it
+      var groups = [], at = {};
+      qs.forEach(function (q) {
+        var k = (q.ctx || q.img) ? (q.ctx || "") + "|" + (q.img || "") : "_" + q.id;
+        if (!(k in at)) { at[k] = groups.length; groups.push([]); }
+        groups[at[k]].push(q);
+      });
+      var blocks = [];
+      groups.forEach(function (g) {
+        var first = num + 1, shared = g.length > 1;
+        var html = g.map(function (q) { num++; key.push({ n: num, q: q }); return pxQuestion(q, num, shared); });
+        if (shared) {
+          var what = g[0].ctx && g[0].img ? "tables and figure" : g[0].img ? "figure" : "tables";
+          html[0] = '<div class="px-keep"><div class="px-stim"><p class="px-stimnote">Questions ' + first + '–' + num + ' refer to the ' + what + ' below.</p>' +
+            (g[0].ctx ? '<div class="px-ctx">' + g[0].ctx + '</div>' : '') + (g[0].img ? pxFig(g[0].img) : '') + '</div>' + html[0] + '</div>';
+        }
+        blocks = blocks.concat(html);
+      });
+      var obj = t === "mcq" || t === "tf";
+      var bar = '<div class="px-part"><span>Question ' + (parts.length + 1) + ': ' + PART[t][0] + ' (' + qs.length + ')</span>' +
+        '<span class="px-marks">' + BLANK + (obj ? ' / ' + qs.length + ' Marks' : ' Marks') + '</span></div><p class="px-dir">' + PART[t][1] + '</p>';
+      blocks[0] = '<div class="px-keep">' + bar + blocks[0] + '</div>';
+      parts.push({ t: t, count: qs.length, obj: obj, html: blocks.join("") });
+    });
+    var objMarks = parts.reduce(function (s, p) { return s + (p.obj ? p.count : 0); }, 0);
+    var hasOpen = parts.some(function (p) { return !p.obj; });
+
+    var h = '<header class="px-head"><div class="px-course">CS370 · Introduction to Database</div>' +
+      '<h1 class="px-title">Chapter ' + n + ': ' + esc(c.title) + '</h1><p class="px-sub">Practice exam built from past CS370 exam questions</p></header>';
+    h += '<table class="px-info"><tr><th>Course Title:</th><td>Introduction to Database</td></tr><tr><th>Course Code:</th><td>CS370</td></tr>' +
+      '<tr><th>Chapter:</th><td>' + n + ' · ' + esc(c.title) + '</td></tr>' +
+      '<tr><th>Questions:</th><td>' + num + ' questions in ' + parts.length + ' part' + (parts.length === 1 ? '' : 's') + '</td></tr>' +
+      '<tr><th>Marks:</th><td>' + (objMarks ? objMarks + (hasOpen ? ' + written' : '') : 'Written') + '</td></tr></table>';
+    h += '<table class="px-student"><tr><th>Student Name (in English):</th><td></td></tr><tr><th>Student ID:</th><td></td></tr><tr><th>Date:</th><td></td></tr></table>';
+    h += '<div class="px-instr"><b>Instructions:</b><ol>' +
+      '<li>Answer all questions; there are (' + num + ') questions in (' + parts.length + ') part' + (parts.length === 1 ? '' : 's') + '.</li>' +
+      '<li>Write your name and student ID on each page.</li>' +
+      (objMarks ? '<li>For multiple choice and true/false, fill in the circle of the one correct answer.</li>' : '') +
+      (hasOpen ? '<li>Write each written answer inside the box under its question.</li>' : '') +
+      '<li>The answer key starts on a new page at the end. Don\'t look at it until you finish.</li></ol></div>';
+    h += '<table class="px-use"><caption>Official Use Only</caption><tr><th>Question</th><th>Part</th><th>Student Marks</th><th>Question Marks</th></tr>' +
+      parts.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><td>' + PART[p.t][0] + '</td><td></td><td>' + (p.obj ? p.count : '') + '</td></tr>'; }).join("") +
+      '<tr><th colspan="2">Total</th><td></td><td>' + (hasOpen ? '' : objMarks) + '</td></tr></table>';
+    h += parts.map(function (p) { return p.html; }).join("");
+
+    // answer key: always on its own page after all the questions
+    var objKey = key.filter(function (k) { return k.q.t === "mcq" || k.q.t === "tf"; });
+    var openKey = key.filter(function (k) { return k.q.t === "short" || k.q.t === "draw"; });
+    h += '<section class="px-key"><header class="px-head"><div class="px-course">CS370 · Chapter ' + n + ': ' + esc(c.title) + '</div><h2 class="px-title">Answer key</h2></header>';
+    if (objKey.length) {
+      h += '<h3>Multiple choice and true/false</h3><div class="px-kgrid">' + objKey.map(function (k) {
+        return '<div><span>' + k.n + '</span><b>' + (k.q.t === "tf" ? (k.q.a === 0 ? "T" : "F") : String.fromCharCode(65 + k.q.a)) + '</b></div>';
+      }).join("") + '</div>';
+    }
+    if (openKey.length) {
+      h += '<h3>Written and drawing questions</h3>' + openKey.map(function (k) {
+        return '<div class="px-kw"><div class="px-n">' + k.n + '.</div><div>' +
+          (k.q.t === "draw" ? '<i>No model answer.</i> Check your drawing against the notation in ' + slideTxt(k.q) + '.' : k.q.a + '<span class="px-src">' + slideTxt(k.q) + '</span>') +
+          '</div></div>';
+      }).join("");
+    }
+    h += '<p class="px-end">Questions and answers are from past CS370 exams and quizzes. The site lists the exact exam and slide for each one.</p></section>';
+    return h;
+  }
+  function cssStr(s) { return '"' + String(s).replace(/["\\]/g, "\\$&") + '"'; }
+  function preparePrint(n) {
+    var sheet = document.getElementById("printSheet");
+    sheet.innerHTML = examHTML(n);
+    var st = document.getElementById("printPageStyle");
+    if (!st) { st = document.createElement("style"); st.id = "printPageStyle"; document.head.appendChild(st); }
+    var f = 'font: 9pt "Times New Roman", Times, serif; color: #000;';
+    st.textContent = '@page { size: A4; margin: 16mm 15mm 16mm 15mm; ' +
+      '@top-left { content: "Student Name: ______________________________    Student ID: __________________"; ' + f + ' } ' +
+      '@bottom-left { content: ' + cssStr("CS370 · Chapter " + n + " practice exam    Page ") + ' counter(page) " of " counter(pages); ' + f + ' } } ' +
+      '@page :first { @top-left { content: none; } } ' +
+      '@page key { @top-left { content: ' + cssStr("Answer key · Chapter " + n) + '; ' + f + ' } }';
+    document.documentElement.classList.add("print-exam");
+  }
+  function printChapter(n) {
+    preparePrint(n);
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("#printSheet img"));
+    Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; }))
+      .then(function () { window.print(); });
+  }
+  window.addEventListener("afterprint", function () {
+    if (/^#print=/.test(location.hash)) return;
+    document.documentElement.classList.remove("print-exam");
+    document.getElementById("printSheet").innerHTML = "";
+  });
   function sourcesSection() {
     var count = {};
     D.questions.forEach(function (q) { q.from.forEach(function (s) { count[s] = (count[s] || 0) + 1; }); });
@@ -679,6 +895,9 @@ window.QDATA = {"questions": [{"id": "de2b589572", "ch": 1, "q": "List four adva
   });
 
   render();
+  // index.html#print=3 opens straight into the chapter 3 paper exam (for print preview / PDF export)
+  var pm = /^#print=(\d+)$/.exec(location.hash);
+  if (pm && byCh[+pm[1]]) preparePrint(+pm[1]);
 })();
 </script>
 
