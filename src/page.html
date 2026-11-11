@@ -233,6 +233,9 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; letter-spacing: 
 .answer pre { background: rgba(255,255,255,.55); }
 :root[data-theme="dark"] .answer pre { background: rgba(0,0,0,.25); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .answer pre { background: rgba(0,0,0,.25); } }
+.diagram { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: .4rem; overflow-x: auto; }
+.diagram .erd { display: block; max-width: 100%; height: auto; }
+.expl ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
 .answer.none { background: var(--paper); color: var(--ink); border: 1px dashed var(--rule); }
 .expl { overflow-wrap: anywhere; min-width: 0; }
 .selfgrade { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
@@ -355,6 +358,8 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; letter-spacing: 
 .px-kw > div:last-child { overflow-wrap: anywhere; }
 .px-kw table { border-collapse: collapse; font-size: 9pt; margin: 1mm 0; }
 .px-kw th, .px-kw td { border: 1px solid #000; padding: .4mm 1.5mm; }
+.px-diag .erd { display: block; width: 100%; height: auto; max-height: 175mm; }
+.px-notes { font-size: 9pt; } .px-notes ul { margin: 1mm 0; padding-left: 5mm; }
 .px-src { display: block; font-size: 8.5pt; font-style: italic; margin-top: .5mm; }
 .px-end { margin-top: 5mm; font-size: 9pt; font-style: italic; }
 </style>
@@ -421,7 +426,8 @@ window.QDATA = /*__DATA__*/null;
     marked: ["Marked + checked", "The answer selected on the quiz screenshot, checked against the slides."],
     slides: ["From slides", "The exam paper has no answer; this one comes from the slide shown above."],
     worked: ["Worked out", "The exam paper has no answer; worked out from the question's own tables or diagram, using the slide shown above."],
-    drawing: ["No model answer", "Drawing question. Draw it yourself and compare it with the notation on the slide shown above."]
+    drawing: ["No model answer", "Drawing question. Draw it yourself and compare it with the notation on the slide shown above."],
+    drawn: ["Drawn model answer", "The exam has no official answer; this diagram was drawn from the requirements using the slide notation. Other correct designs exist, so compare the ideas, not the exact layout."]
   };
   var byCh = {};
   D.questions.forEach(function (q) { (byCh[q.ch] = byCh[q.ch] || []).push(q); });
@@ -636,7 +642,7 @@ window.QDATA = /*__DATA__*/null;
     if (openKey.length) {
       h += '<h3>Written and drawing questions</h3>' + openKey.map(function (k) {
         return '<div class="px-kw"><div class="px-n">' + k.n + '.</div><div>' +
-          (k.q.t === "draw" ? '<i>No model answer.</i> Check your drawing against the notation in ' + slideTxt(k.q) + '.' : k.q.a + '<span class="px-src">' + slideTxt(k.q) + '</span>') +
+          (k.q.t === "draw" ? (k.q.a ? '<div class="px-diag">' + k.q.a + '</div><div class="px-notes">' + k.q.e + '</div><span class="px-src">Drawn model answer (no official key). Other correct designs exist. Notation: ' + slideTxt(k.q) + '</span>' : '<i>No model answer.</i> Check your drawing against the notation in ' + slideTxt(k.q) + '.') : k.q.a + '<span class="px-src">' + slideTxt(k.q) + '</span>') +
           '</div></div>';
       }).join("");
     }
@@ -736,6 +742,11 @@ window.QDATA = /*__DATA__*/null;
     });
     var ss = document.getElementById("showSol");
     if (ss) ss.addEventListener("click", reveal);
+    var of = document.getElementById("openFull");
+    if (of) of.addEventListener("click", function () {
+      var svg = '<?xml version="1.0" encoding="UTF-8"?>' + q.a.replace('<svg class="erd"', '<svg class="erd" style="max-width:none"');
+      window.open(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })), "_blank");
+    });
     var sh = document.getElementById("shuffleNow");
     if (sh) sh.addEventListener("click", function () {
       S.shuffled = !S.shuffled;
@@ -762,12 +773,15 @@ window.QDATA = /*__DATA__*/null;
     var h = '<section class="sol" aria-label="Solution">';
     if (q.t === "short") {
       h += '<div><h3>Answer</h3><div class="answer">' + q.a + '</div></div>';
+    } else if (q.t === "draw" && q.a) {
+      h += '<div><h3>Model diagram</h3><div class="diagram">' + q.a + '</div>' +
+        '<button type="button" class="chip" id="openFull" style="margin-top:.5rem">Open full size ↗</button></div>';
     } else if (q.t === "draw") {
       h += '<div><h3>Answer</h3><div class="answer none">There is no model answer for drawing questions. Draw it on paper and check it against the notation on the slide below.</div></div>';
     } else {
       h += '<div><h3>Answer</h3><div class="answer"><b>' + (q.t === "tf" ? "" : optKey(q, q.a) + ". ") + esc(q.o[q.a]) + '</b></div></div>';
     }
-    if (q.e) h += '<div><h3>' + (q.t === "draw" ? 'Note' : 'Why') + '</h3><div class="expl">' + q.e + '</div></div>';
+    if (q.e) h += '<div><h3>' + (q.t === "draw" ? (q.a ? 'Design notes' : 'Note') : 'Why') + '</h3><div class="expl">' + q.e + '</div></div>';
     if (q.t === "short") {
       var g = rec.ok === true ? "1" : rec.ok === false ? "0" : "";
       h += '<div class="selfgrade"><span class="label">Did you get it?</span>' +

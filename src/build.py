@@ -58,6 +58,7 @@ DATES = {"M26": 2026.2, "Q26_2": 2026.2, "Q25_1": 2025.8,
          "F23_1": 2023.8, "M23_1": 2023.8, "M23S": 2023.5, "Q23_2": 2023.2, "Q22": 2022.8, "Q21": 2021.8, "M21_2": 2021.8}
 SLIDES = json.load(open(os.path.join(HERE, "slides.json")))
 from slidemap import qkey
+from drawings import drawing_for
 
 # embed images as compressed JPEG data URIs
 imgs = {}
@@ -81,6 +82,9 @@ for i, q in enumerate(Q):
         r.update(t="short", a=q["ans"])
     else:
         r.update(t="draw")
+        dr = drawing_for(q["q"])
+        if dr:  # model diagram drawn for this question (src/drawings.py)
+            r.update(a=dr[0], e=dr[1], p="drawn")
     if q.get("img"): r["img"] = q["img"]
     if q.get("ctx"): r["ctx"] = q["ctx"]
     r["_d"] = DATES[r["from_"][0]]
