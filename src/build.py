@@ -30,7 +30,7 @@ SOURCES = {
  "M21_2": ("Midterm 2, 1st semester 2021", "Exams/Mid/Mid2-CS370-1st-2021-MA/", "Official model answer (photos of the answer PDF)"),
 }
 SKIPPED = [
- "Model answers for the drawing questions (ER/EER diagrams, three-schema architecture). The questions are in the bank, but there's no single right drawing to check against.",
+ "A model answer for the three-schema architecture drawing (Chapter 2). The ER/EER drawing questions of chapters 3 and 4 do have diagrams: three follow the official key or a graded paper, and five were drawn from the requirements.",
  "Mapping questions whose diagram is too blurry or cut off (insurance company, hospital, Father/Child, Lecturer/Course).",
  "SQL question 4 of Midterm 2, 1st semester 2021 — that page wasn't photographed.",
  "Quiz 1, 3rd semester 2024 — the file contains question stems only, no answer choices.",
@@ -84,7 +84,7 @@ for i, q in enumerate(Q):
         r.update(t="draw")
         dr = drawing_for(q["q"])
         if dr:  # model diagram drawn for this question (src/drawings.py)
-            r.update(a=dr[0], e=dr[1], p="drawn")
+            r.update(a=dr[0], e=dr[1], p=dr[2])
     if q.get("img"): r["img"] = q["img"]
     if q.get("ctx"): r["ctx"] = q["ctx"]
     r["_d"] = DATES[r["from_"][0]]

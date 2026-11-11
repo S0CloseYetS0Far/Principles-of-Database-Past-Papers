@@ -38,7 +38,7 @@ def university_m26():
     d.L("C", "RG", "(0,N)"); d.L("S", "RG", "(0,N)")
     d.L("C", "H", "(1,N)", total=True); d.L("SE", "H", "(1,1)", total=True)
     return d.svg("University ER diagram"), (
-        "<ul><li><b>TEACHES</b> is M:N: a teacher teaches 1 to 4 courses <b>(1,4)</b>, a course is taught by 1 or 2 teachers <b>(1,2)</b>.</li>"
+        "<ul><li><b>TEACHES</b> is M:N: a teacher teaches at most 4 courses <b>(1,4)</b>, a course is taught by at most 2 teachers <b>(1,2)</b>. The minimum of 1 is an assumption; the question only fixes the maximums, so (0,4) and (0,2) are also acceptable.</li>"
         "<li><b>REGISTERS</b> is M:N with <b>(0,N)</b> on both sides.</li>"
         "<li><b>HAS</b> is 1:N: a course has one or more sections, each section belongs to exactly one course <b>(1,1)</b>.</li>"
         "<li><b>Name</b> of TEACHER is composite; <b>Email</b> of STUDENT is multivalued (double oval).</li>"
@@ -81,41 +81,43 @@ def bookstore():
 
 
 def restaurant():
-    d = ER(1260, 830)
-    d.E("CU", 130, 160, "CUSTOMER")
-    d.A("CU", 60, 65, "CustID", "key")
-    d.A("CU", 190, 60, "Name")
-    d.A("CU", 60, 260, "ContactNo")
-    d.R("PA", 330, 160, "PAYS")
-    d.E("BI", 530, 160, "BILL")
-    d.A("BI", 530, 70, "BillNo", "key")
-    d.R("RE", 730, 160, "RECEIVES")
-    d.E("CA", 930, 160, "CASHIER")
-    d.R("PL", 210, 380, "PLACES")
-    d.R("IN", 430, 380, "INCLUDES")
-    d.E("O", 320, 600, "ORDER")
-    d.A("O", 160, 660, "OrderNo", "key")
-    d.A("O", 200, 750, "ItemDescription", "multi")
-    d.A("O", 380, 780, "Price")
-    d.R("TA", 570, 600, "TAKES")
-    d.R("PR", 570, 750, "PREPARES")
-    d.E("WA", 810, 600, "WAITER")
-    d.E("CH", 810, 750, "CHEF")
-    d.E("EM", 1120, 430, "EMPLOYEE")
-    d.A("EM", 1060, 330, "EmpID", "key")
-    d.A("EM", 1190, 330, "Name")
-    d.SPEC("EM", 990, 430, "d", ["CA", "WA", "CH"], total=True)
-    d.L("CU", "PA", "1"); d.L("BI", "PA", "N", total=True)
-    d.L("BI", "RE", "N", total=True); d.L("CA", "RE", "1")
-    d.L("CU", "PL", "1"); d.L("O", "PL", "N", total=True)
-    d.L("BI", "IN", "1", total=True); d.L("O", "IN", "N")
-    d.L("WA", "TA", "1"); d.L("O", "TA", "N", total=True)
-    d.L("CH", "PR", "M"); d.L("O", "PR", "N", total=True)
+    # follows the official model answer printed in Mid-CS370-3rd-2023-MA.pdf
+    d = ER(900, 900)
+    d.E("EM", 480, 110, "EMPLOYEE")
+    d.A("EM", 410, 30, "ID", "key")
+    d.A("EM", 560, 30, "Name")
+    d.E("CA", 220, 310, "CASHIER")
+    d.E("WA", 480, 310, "WAITER")
+    d.E("CH", 740, 310, "CHEF")
+    d.SPEC("EM", 480, 205, "d", ["CA", "WA", "CH"], total=True)
+    d.R("PT", 220, 430, "PAID_TO")
+    d.R("TA", 480, 430, "TAKE")
+    d.R("PR", 740, 430, "PREPARE")
+    d.E("BI", 220, 560, "BILL")
+    d.A("BI", 70, 510, "BNo", "key")
+    d.A("BI", 70, 600, "Details")
+    d.E("O", 480, 560, "ORDER")
+    d.A("O", 650, 590, "ONo", "key")
+    d.A("O", 760, 560, "Items")
+    d.A("O", 740, 640, "Price")
+    d.R("PY", 220, 690, "PAY")
+    d.R("PL", 480, 690, "PLACE")
+    d.E("CU", 480, 820, "CUSTOMER")
+    d.A("CU", 660, 760, "CID", "key")
+    d.A("CU", 720, 820, "Contact")
+    d.A("CU", 660, 880, "CName")
+    d.L("CA", "PT", "N"); d.L("BI", "PT", "M", total=True)
+    d.L("WA", "TA", "N"); d.L("O", "TA", "M", total=True)
+    d.L("CH", "PR", "N"); d.L("O", "PR", "M", total=True)
+    d.L("BI", "PY", "N", total=True); d.L("CU", "PY", "1")
+    d.L("O", "PL", "N", total=True); d.L("CU", "PL", "1")
     return d.svg("Restaurant EER diagram"), (
-        "<ul><li><b>EMPLOYEE</b> (EmpID, Name) is specialized into CASHIER, WAITER and CHEF: <b>disjoint (d)</b> and <b>total</b> (double line), since every employee is one of the three types. The subclasses inherit EmpID and Name.</li>"
-        "<li>A customer <b>PLACES</b> many orders (1:N); a waiter <b>TAKES</b> each order (1:N); chefs <b>PREPARE</b> orders (M:N).</li>"
-        "<li>The customer <b>PAYS</b> a <b>BILL</b> (1:N), the bill <b>INCLUDES</b> the order details (1:N), and the cashier <b>RECEIVES</b> it (1:N).</li>"
-        "<li><b>ItemDescription</b> is multivalued because an order can contain several items.</li></ul>")
+        "<p>Redrawn from the official model answer in the exam file. Marking scheme: 7 entities (0.25 each), 5 relationships (0.25 each), attributes 1, specialization 1, cardinality 1, participation (total/partial) 1; minus 0.25 for each mistake.</p>"
+        "<ul><li><b>7 entities:</b> EMPLOYEE, CASHIER, WAITER, CHEF, BILL, ORDER, CUSTOMER.</li>"
+        "<li><b>Specialization:</b> EMPLOYEE (ID, Name) into CASHIER, WAITER and CHEF, <b>disjoint (d)</b> and <b>total</b> (double line).</li>"
+        "<li><b>5 relationships:</b> PAID_TO (cashier and bill), TAKE (waiter and order) and PREPARE (chef and order) are M:N; PAY and PLACE are 1:N from CUSTOMER (one customer, many bills / many orders).</li>"
+        "<li><b>Participation:</b> BILL and ORDER participate totally (double lines) in all their relationships.</li>"
+        "<li>The bill's order details are an attribute (<b>Details</b>) in the official answer, not a relationship between BILL and ORDER.</li></ul>")
 
 
 def member_requests(sub1, sub1_max, sub2, req, amount):
@@ -142,7 +144,7 @@ def member_requests(sub1, sub1_max, sub2, req, amount):
 def library():
     d = member_requests("VISITOR", 8, "LIBRARIAN", "BORROW_REQUEST", "BorrowDate")
     return d.svg("Library EER diagram"), (
-        "<ul><li><b>MEMBER</b> is specialized into VISITOR and LIBRARIAN: <b>disjoint (d)</b> and <b>total</b> (double line), because every member is either a visitor or a librarian. LIBRARIAN adds Salary; both inherit Id, Name, DateOfBirth and Age.</li>"
+        "<p>This matches the official answer key printed in the exam file.</p><ul><li><b>MEMBER</b> is specialized into VISITOR and LIBRARIAN: <b>disjoint (d)</b> and <b>total</b> (double line), because every member is either a visitor or a librarian. LIBRARIAN adds Salary; both inherit Id, Name, DateOfBirth and Age.</li>"
         "<li><b>Age</b> is derived from DateOfBirth (dashed oval).</li>"
         "<li><b>BORROW_REQUEST</b> is weak: its RequestNo is unique only for its visitor, so it is identified through the identifying relationship <b>REQUESTS</b>. A visitor makes at most eight requests <b>(0,8)</b>; each request belongs to exactly one visitor <b>(1,1)</b>.</li>"
         "<li><b>PROVIDES</b>: each request is provided by exactly one librarian <b>(1,1)</b>; a librarian provides many <b>(0,N)</b>.</li></ul>")
@@ -151,7 +153,7 @@ def library():
 def bank():
     d = member_requests("CLIENT", 4, "BANK_TELLER", "LOAN_REQUEST", "LoanAmount")
     return d.svg("Bank EER diagram"), (
-        "<ul><li><b>MEMBER</b> is specialized into CLIENT and BANK_TELLER: <b>disjoint (d)</b> and <b>total</b> (double line). BANK_TELLER adds Salary.</li>"
+        "<p>This matches the graded student paper in the exam file, including the instructor's corrections: (1,1) on the loan side of REQUESTS and (0,N) on the bank teller.</p><ul><li><b>MEMBER</b> is specialized into CLIENT and BANK_TELLER: <b>disjoint (d)</b> and <b>total</b> (double line). BANK_TELLER adds Salary.</li>"
         "<li><b>Age</b> is derived from DateOfBirth (dashed oval).</li>"
         "<li><b>LOAN_REQUEST</b> is weak: its RequestNo is unique only for its client, so it is identified through <b>REQUESTS</b> (double diamond). A client makes at most four loan requests <b>(0,4)</b>; each request belongs to one client <b>(1,1)</b>.</li>"
         "<li><b>PROVIDES</b>: each loan is provided by exactly one bank teller <b>(1,1)</b>; a teller provides many <b>(0,N)</b>.</li></ul>")
@@ -306,9 +308,14 @@ DRAWINGS = {
 }
 
 
+# where each drawing comes from: official key / graded paper in the exam file, otherwise drawn here
+SOURCE = {"Restaurant database requirements": "key", "A library wants to maintain": "key", "A bank wants to maintain": "graded"}
+
+
 def drawing_for(qtext):
-    hits = [f for k, f in DRAWINGS.items() if k in qtext]
-    return hits[0]() if len(hits) == 1 else None
+    hits = [k for k in DRAWINGS if k in qtext]
+    if len(hits) != 1: return None
+    return DRAWINGS[hits[0]]() + (SOURCE.get(hits[0], "drawn"),)
 
 
 if __name__ == "__main__":  # write a preview gallery
@@ -316,6 +323,6 @@ if __name__ == "__main__":  # write a preview gallery
     out = sys.argv[1]
     html = ["<!doctype html><meta charset=utf-8><body style='margin:0;background:#888'>"]
     for k, f in DRAWINGS.items():  # noqa
-        svg, _ = f()
+        svg = f()[0]
         html.append(f"<div style='background:#fff;margin:0 0 20px'>{svg}</div>")
     open(out, "w", encoding="utf-8").write("".join(html))
