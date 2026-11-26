@@ -2,7 +2,7 @@
 
 # Principles of Database Bank
 
-Practice site for **CS370 Introduction to Database**: 265 questions from past midterms, finals and quizzes, sorted by chapter (1–9) and, inside each chapter, from the newest exam to the oldest.
+Practice site for **CS370 Introduction to Database**: 276 questions from past midterms, finals and quizzes, sorted by chapter (1–9) and, inside each chapter, from the newest exam to the oldest.
 
 ## How to use
 

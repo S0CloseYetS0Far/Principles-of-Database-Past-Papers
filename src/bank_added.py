@@ -79,3 +79,46 @@ R(8, "Convert the expression <sub>Department</sub>ℱ<sub>COUNT course_name, SUM
 M(7, "How many attributes and tuples will appear in the result of the relational algebra expression: COURSE × SECTION?",
   ["9 attributes and 24 tuples", "9 attributes and 10 tuples", "4 attributes and 6 tuples", "20 attributes and 24 tuples"], 0, ["M21_2"], "key",
   "A Cartesian product adds the attributes (4 + 5 = 9) and multiplies the tuples (4 × 6 = 24).", ctx=uni_ctx)
+
+# ---------------------------------------------------------------- Midterm 2, 2nd semester 2026 (no answers on the paper)
+_ed = "“Each employee must belong to exactly one department. However, a department may exist without employees.” (EMPLOYEE has total participation in Belongs_to, shown by the double line; DEPARTMENT is partial.)"
+R(6, "If we map this EMPLOYEE –N– Belongs_to –1– DEPARTMENT relationship to a relational schema, where should the foreign key be placed?",
+  "In <b>EMPLOYEE</b> (the N side): EMPLOYEE(EmpID, …, <u>DeptNo</u>) with DeptNo a foreign key referencing DEPARTMENT. Because EMPLOYEE participates totally, DeptNo should also be declared <b>NOT NULL</b>.",
+  ["M26_2"], "slides", "Mapping step 4 (binary 1:N): put the primary key of the 1-side as a foreign key in the relation of the N-side.", img="employee_dept", ctx=_ed)
+R(6, "In the same EMPLOYEE–DEPARTMENT schema, what problem occurs if an employee is inserted without a department? Explain.",
+  "It violates the <b>total participation</b> constraint: every employee must belong to exactly one department. In the relational schema the employee's DeptNo foreign key would be <b>NULL</b>, which breaks the rule; declaring DeptNo NOT NULL makes the DBMS reject the insertion. (If a DeptNo is given that doesn't exist in DEPARTMENT, it is a referential integrity violation instead.)",
+  ["M26_2"], "slides", "Total participation of the N-side is enforced in the relational schema by a NOT NULL foreign key.", img="employee_dept", ctx=_ed)
+_pay = "PAYMENT (PaymentID, AccountNo, PaymentDate, Amount)<br>Assume: PaymentID is unique; AccountNo is NOT unique; the combination (AccountNo, PaymentDate) may repeat."
+R(5, "Can (AccountNo, PaymentDate) be a candidate key of PAYMENT? Why?",
+  "<b>No.</b> A candidate key must be unique for every tuple. The combination (AccountNo, PaymentDate) may repeat (the same account can pay twice on the same date), so it isn't even a superkey, and therefore can't be a candidate key.",
+  ["M26_2"], "slides", "A key is a minimal superkey; a superkey must have unique values in every valid relation state.", ctx=_pay)
+R(5, "Is (PaymentID, AccountNo) a superkey of PAYMENT? Explain.",
+  "<b>Yes.</b> It contains PaymentID, which is already unique, so no two tuples can have the same (PaymentID, AccountNo). It is a superkey but <b>not a candidate key</b>, because it isn't minimal: AccountNo can be removed and PaymentID alone stays unique.",
+  ["M26_2"], "slides", "Any set of attributes that contains a key is a superkey.", ctx=_pay)
+_acc = "ACCOUNT (AccNO, Balance) is specialized by a <b>d</b> circle with a double line into SAVING (Fee, Limit), CHECKING (Overdraft) and TRUST (Beneficiary). ACCOUNT –1– Belongs_to –N– TRANSACTION, where TRANSACTION (T_ID, Date) is a weak entity."
+R(4, "In the ACCOUNT EER diagram, can the same ACCOUNT be both a SAVING and a CHECKING account? Justify your answer.",
+  "<b>No.</b> The specialization circle contains <b>d</b> (disjointness constraint), so an account can be a member of at most one subclass. Being in both SAVING and CHECKING would need an overlapping specialization (<b>o</b>).",
+  ["M26_2"], "slides", img="account_eer", ctx=_acc)
+R(4, "In the ACCOUNT EER diagram, must every ACCOUNT be a SAVING, CHECKING, or TRUST account? Justify your answer.",
+  "<b>Yes.</b> The line from ACCOUNT to the circle is a <b>double line</b>, which means <b>total specialization</b>: every account must belong to at least one subclass (and, because it is disjoint, to exactly one).",
+  ["M26_2"], "slides", "A single line would mean partial specialization, where an account could belong to no subclass.", img="account_eer", ctx=_acc)
+R(4, "In the ACCOUNT EER diagram, list all attributes of a SAVING entity.",
+  "<b>AccNO, Balance, Fee, Limit.</b> SAVING has its own specific attributes Fee and Limit, and it <b>inherits</b> all attributes of its superclass ACCOUNT (AccNO, Balance). It also inherits ACCOUNT's relationship Belongs_to with TRANSACTION.",
+  ["M26_2"], "slides", "A subclass inherits all attributes and relationships of its superclass.", img="account_eer", ctx=_acc)
+R(4, "What type of structure is formed if a subclass belongs to multiple superclasses?",
+  "A <b>specialization/generalization lattice</b>. The subclass is called a <b>shared subclass</b>, and it inherits from all its superclasses (<b>multiple inheritance</b>). If every subclass has only one superclass, the structure is a hierarchy (tree).",
+  ["M26_2"], "slides")
+_pp = "Entities: PRODUCT(ProductID, Name, Price) and CUSTOMER(CustomerID, Name). Relationship PURCHASE: many customers can buy many products (M:N), with the relationship attribute Quantity."
+R(5, "If a PRODUCT is deleted while it is still referenced in PURCHASE: (a) what type of constraint violation will occur? (b) Mention one possible action the DBMS could take.",
+  "<b>(a)</b> A <b>referential integrity</b> constraint violation: PURCHASE would have a foreign key ProductID referring to a product that no longer exists.<br><b>(b)</b> Any one of: <b>restrict / reject</b> the deletion; <b>cascade</b> the deletion (also delete the PURCHASE tuples that reference the product); <b>set null</b> or <b>set default</b> on the referencing ProductID (set null isn't possible here, because ProductID is part of PURCHASE's primary key).",
+  ["M26_2"], "slides", "Chapter 5, 'Possible violations for each operation': the delete operation can violate only referential integrity.", ctx=_pp)
+R(5, "If a tuple is inserted into PRODUCT with a NULL value for ProductID: (a) what type of constraint violation will occur? (b) Why is this not allowed?",
+  "<b>(a)</b> An <b>entity integrity</b> constraint violation.<br><b>(b)</b> ProductID is the primary key, and primary key values are used to <b>identify</b> each tuple. If it were NULL, the product couldn't be identified or distinguished from other tuples, and other relations couldn't reference it. So no primary key value may be NULL.",
+  ["M26_2"], "slides", ctx=_pp)
+R(6, "Map this Online Shopping ER diagram into a relational schema. Indicate the primary key and foreign keys for each relation.",
+  "<pre>CUSTOMER      (<u>CustomerID</u>, Name)\nORDER         (<u>OrderID</u>, OrderDate, CustomerID)\n                 FK CustomerID → CUSTOMER\nPRODUCT       (<u>ProductID</u>, Name, Price)\nPRODUCT_COLOR (<u>ProductID, Color</u>)\n                 FK ProductID → PRODUCT\nCONTAINS      (<u>OrderID, ProductID</u>, Quantity)\n                 FK OrderID → ORDER, FK ProductID → PRODUCT</pre>"
+  "<ul><li>Step 1: each strong entity (CUSTOMER, ORDER, PRODUCT) becomes a relation with its simple attributes.</li>"
+  "<li>Step 4: PlacedBy is 1:N, so CustomerID goes into ORDER (the N side) as a foreign key.</li>"
+  "<li>Step 5: Contains is M:N, so it becomes its own relation CONTAINS with both keys as a composite primary key, plus the relationship attribute Quantity.</li>"
+  "<li>Step 6: Color is multivalued (double oval), so it gets its own relation PRODUCT_COLOR with key (ProductID, Color).</li></ul>",
+  ["M26_2"], "slides", img="shopping_er")

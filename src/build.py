@@ -27,6 +27,7 @@ SOURCES = {
  "Q22":   ("Quiz 1, Fall 2022", "Exams/Quiz/Quiz1-Fall2022/", "Graded student paper; answers taken from the parts marked correct"),
  "Q21":   ("Quiz 1, Fall 2021 (Ms. Amal Alamr)", "Exams/Quiz/Quiz1-Ms.AmalAlamr-Fall2021-cs370/", "Graded student paper; both MCQs were marked wrong, so the correct choice is from the slides"),
  "M26":   ("Midterm 1, 2nd semester 2026", "Exams/Mid/Midterm1_2nd_2026.pdf", "No answers on the paper; answers from the slides"),
+ "M26_2": ("Midterm 2, 2nd semester 2026", "Exams/Mid/Midterm2_2nd_2026 .pdf", "No answers on the paper; answers from the slides"),
  "M21_2": ("Midterm 2, 1st semester 2021", "Exams/Mid/Mid2-CS370-1st-2021-MA/", "Official model answer (photos of the answer PDF)"),
 }
 SKIPPED = [
@@ -51,7 +52,7 @@ CHAPTERS = {  # title, deck(s), slide count
 DECKS = {"CS370_Chapter8_DDL.pdf": 8, "CS370_Chapter8_DML_part2.pdf": 8,
          **{f"CS1370_Chapter{n}.pdf": n for n in (1, 2, 3, 4, 5, 6, 7, 9)}}
 # When each exam was given (year + .2 spring / .5 summer / .8 fall), used to sort newest first.
-DATES = {"M26": 2026.2, "Q26_2": 2026.2, "Q25_1": 2025.8,
+DATES = {"M26_2": 2026.21, "M26": 2026.2, "Q26_2": 2026.2, "Q25_1": 2025.8,
          "F25_3": 2025.5, "M25_3": 2025.5, "Q25_3": 2025.5, "Q25_3b": 2025.5,
          "F25_2": 2025.2, "M25_2": 2025.2, "Q25_2": 2025.2,
          "F24_1": 2024.8, "M24_1": 2024.8, "Q24_1": 2024.8, "Q24_1b": 2024.8, "Q24_S": 2024.5, "M24_2": 2024.2,
